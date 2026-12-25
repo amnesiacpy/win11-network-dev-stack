@@ -112,8 +112,10 @@ function Invoke-ConformanceSuite {
     $auditRows = @(Get-LogRows -Path $auditLog)
     Write-Check $Label ($auditRows.Count -ge 8) 'Audit emitted structured evidence rows'
     Write-Check $Label ((Get-OutcomeCount -Rows $auditRows -Outcome 'CHANGED') -eq 0) 'Audit records no CHANGED outcomes'
-    Write-Check $Label ((Get-OutcomeCount -Rows $auditRows -Outcome 'DRIFT') -eq 4) 'Audit detects four seeded drifts' ("observed=" + (Get-OutcomeCount -Rows $auditRows -Outcome 'DRIFT'))
-    Write-Check $Label ((Get-OutcomeCount -Rows $auditRows -Outcome 'COMPLIANT') -eq 1) 'Audit recognizes one compliant TCP value'
+    $registryDrift = @($auditRows | Where-Object { $_.event -eq 'registry.drift' }).Count
+    $registryCompliant = @($auditRows | Where-Object { $_.event -eq 'registry.compliant' }).Count
+    Write-Check $Label ($registryDrift -eq 4) 'Audit detects four seeded registry drifts' ("observed=" + $registryDrift)
+    Write-Check $Label ($registryCompliant -eq 1) 'Audit recognizes one compliant TCP value'
     Write-Check $Label (@($auditRows | Where-Object { $_.schema -ne 'nds.evidence.v1' -or $_.runId -notmatch '^[0-9a-f]{32}$' -or $_.timestamp -notmatch 'Z$' }).Count -eq 0) 'Every audit row carries schema, run ID, and UTC timestamp'
 
     if ($Backend -eq 'Native') {

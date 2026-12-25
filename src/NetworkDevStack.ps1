@@ -455,7 +455,7 @@ try {
     Write-Evidence -Event 'run.started' -Component 'run' -Outcome 'STARTED' -Message 'NetworkDevStack run started.' `
         -Data ([ordered]@{
             tool = 'NetworkDevStack.ps1'
-            version = '1.0.0'
+            version = '1.0.1'
             powershell = $PSVersionTable.PSVersion.ToString()
             osVersion = [Environment]::OSVersion.VersionString
             elevated = $isElevated

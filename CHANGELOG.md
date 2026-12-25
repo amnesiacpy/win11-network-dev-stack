@@ -4,6 +4,31 @@ All notable changes are recorded here. Dates are UTC. Versions follow
 [Semantic Versioning](https://semver.org/) for the command-line and evidence
 contracts.
 
+## [1.0.1] - 2026-12-25
+
+### Fixed
+
+- Test isolation on elevated Windows runners: audit drift/compliance assertions
+  now count `registry.drift` and `registry.compliant` events rather than every
+  outcome with the same name. On GitHub's elevated `windows-latest` runner the
+  audit could also observe real firewall logging drift (three profiles), which
+  made a global `DRIFT` count equal seven instead of the four seeded registry
+  drifts. Production behavior was correct; the test assertion was too broad.
+
+### Changed
+
+- `run.started.data.version` and the synthetic example now report `1.0.1`.
+- No control value, CLI parameter, evidence schema, or Apply behavior changed.
+
+### Verification
+
+- Local sandbox: 35 passed, 0 failed, 1 native-HKCU layer skipped (access
+  denied in restricted sandbox).
+- GitHub Actions `windows-latest`, Windows PowerShell 5.1: v1.0.0 run observed
+  63 passed / 2 failed due only to the overbroad test assertion above; native
+  HKCU Apply/read-back/idempotence checks themselves passed. v1.0.1 rerun
+  result is recorded in `QC-REPORT.md` when available.
+
 ## [1.0.0] - 2026-12-25
 
 ### Added
