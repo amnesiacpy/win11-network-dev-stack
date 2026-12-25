@@ -1,0 +1,7 @@
+# Copy to .redaction-patterns.local (gitignored) and replace examples with
+# real private identifiers only when scanning a local checkout.
+# Never commit the populated file. One literal per line. Lines starting # are ignored.
+<LOCAL_ACCOUNT_NAME>
+<LOCAL_HOST_NAME>
+<LOCAL_WIFI_PROFILE_NAME>
+<LOCAL_PRIMARY_EMAIL>

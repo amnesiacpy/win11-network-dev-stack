@@ -1,0 +1,29 @@
+# Runtime evidence is host-specific and must never be published.
+evidence/
+*.jsonl
+*.log
+*.etl
+*.pcap
+*.pcapng
+
+# Keep only deliberately synthetic, reviewed evidence examples.
+!examples/*.example.jsonl
+
+# Local-only redaction inputs and secret material.
+.redaction-patterns.local
+.env
+*.key
+*.pem
+*.pfx
+*.p12
+*.jks
+
+# Editors and operating-system artifacts.
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+Desktop.ini
+__pycache__/
+*.pyc
