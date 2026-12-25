@@ -26,8 +26,9 @@ contracts.
   denied in restricted sandbox).
 - GitHub Actions `windows-latest`, Windows PowerShell 5.1: v1.0.0 run observed
   63 passed / 2 failed due only to the overbroad test assertion above; native
-  HKCU Apply/read-back/idempotence checks themselves passed. v1.0.1 rerun
-  result is recorded in `QC-REPORT.md` when available.
+  HKCU Apply/read-back/idempotence checks themselves passed.
+- v1.0.1 CI rerun on code commit `4bad016`: **65 passed, 0 failed, 0 skipped**;
+  "Parse and sandbox-test" and "Validate package and redaction" both succeeded.
 
 ## [1.0.0] - 2026-12-25
 

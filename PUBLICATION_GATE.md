@@ -1,6 +1,6 @@
 # Publication Gate
 
-**Decision:** RELEASE APPROVED for the sanitized v1.0.0 code and documentation.
+**Decision:** RELEASE APPROVED for the sanitized v1.0.1 code and documentation.
 **Date:** 2026-12-25.
 
 This gate applies to the repository as published. It does not authorize
@@ -30,11 +30,11 @@ All of these must remain true for the public repository:
 |---|---|---|
 | Private identifier redaction | `[PASS]` | `scripts/check-redaction.ps1`, manual path review |
 | Source syntax | `[PASS]` | Parser: 0 errors; 3,492 tokens on the original generation |
-| Unit/conformance sandbox | `[PASS]` | 35 passed, 0 failed |
-| Native HKCU writes | `[SKIP — sandbox denied]` | Not represented as passed |
+| Local emulator/conformance sandbox | `[PASS]` | 35 passed, 0 failed, 1 native layer skipped |
+| Native HKCU writes | `[PASS]` in hosted CI; `[SKIP]` in local sandbox | GitHub Actions run 2 on `4bad016`: 65 passed, 0 failed, 0 skipped including real registry lifecycle |
 | Live HKLM / firewall / feature enable | `[NOT RUN]` | High-impact host mutations excluded from build sandbox |
 | Evidence examples parse | `[PASS]` | `scripts/validate-package.ps1` |
-| Remote CI | `[NOT RUN]` at local release time | Check the repository Actions tab for later runs |
+| Remote CI | `[PASS]` | `evidence-first-ci` run 2 on `4bad016`: both workflow steps succeeded; generic redaction 24 files / 0 findings |
 
 The sanitized code is approved for publication. Apply-mode production use
 needs a separate, authorized change window and operator validation.

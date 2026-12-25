@@ -1,10 +1,10 @@
-# Windows 11 Network & Dev-Stack Hardening — v1.0 Evidence-First Field Package
+# Windows 11 Network & Dev-Stack Hardening — v1.0.1 Evidence-First Field Package
 
 **Status:** Public-safe release-QC edition — 25 December 2026  
 **Subject:** private 52-line `network-dev-stack.ps1` baseline  
-**Package version:** v1.0.0  
+**Package version:** v1.0.1  
 **Author / maintainer:** [@amnesiacpy](https://github.com/amnesiacpy)  
-**Release QC:** [35 sandbox checks passed, 0 failed, 1 native-write layer skipped](QC-REPORT.md)
+**Release QC:** [35 local sandbox checks passed; 65/65 remote Windows CI checks passed; live privileged changes not run](QC-REPORT.md)
 
 > **Audit by default. Change only when asked. Verify every write by reading it back.**
 
@@ -159,10 +159,14 @@ unrelated data, idempotence, and no-overwrite behavior. A second layer tries a
 unique HKCU key with real registry cmdlets. When a sandbox denies registry
 writes, that layer prints `[SKIP]`; it is not counted as a pass.
 
-The build sandbox produced **35 passes, 0 failures, 1 skip** (native HKCU
-write denied). It did not write HKLM, change the real firewall, enable the
-optional feature, or reboot. Those are `[NOT RUN]`, not implied successes.
-See [QC-REPORT.md](QC-REPORT.md) and the [publication gate](PUBLICATION_GATE.md).
+The restricted build sandbox produced **35 passes, 0 failures, 1 skip**
+(native HKCU write denied). GitHub Actions `windows-latest` then ran the same
+tests under Windows PowerShell 5.1 and produced **65 passes, 0 failures, 0
+skips**, including the real HKCU registry lifecycle; package validation and
+redaction also passed. Neither context wrote HKLM, changed the real firewall,
+enabled the optional feature, or rebooted. Those remain `[NOT RUN]`, not
+implied successes. See [QC-REPORT.md](QC-REPORT.md) and the
+[publication gate](PUBLICATION_GATE.md).
 
 ## Repository map
 
